@@ -1,0 +1,19 @@
+{
+  "name": "Natoma Macro",
+  "tagline": "Tested macro research and a timestamped market model",
+  "description": "Independent macro and market research: a rules-based market model with timestamped daily calls, and tested studies on volatility, central banks, money, energy and breadth.",
+  "base_url": "https://natomamacro.com",
+  "calls_repo": "jdrobinson811055/scorecard-calls",
+  "calls_branch": "main",
+  "contact": "",
+  "adsense_client": "",
+  "adsense_slot_article": "",
+  "year": 2026,
+  "author": "Jeff Robinson",
+  "hero_image": "img/hero_natoma.jpg",
+  "hero_credit": "Lake Natoma. Photo: <a href=\"https://commons.wikimedia.org/wiki/File:Fresh_Flat_Water_-_panoramio.jpg\">\"Fresh Flat Water\"</a> by Andy “AJ” Jennings, cropped, <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\">CC BY-SA 3.0</a>",
+  "newsletter_url": "",
+  "author_bio": "Jeff Robinson is a private swing trader in the Sacramento area. He writes down the rules for each study before looking at the results, and publishes the misses as well as the hits.",
+  "buttondown_username": "natomamacro",
+  "linkedin": "https://www.linkedin.com/in/jeffrey-robinson-8a253696"
+}

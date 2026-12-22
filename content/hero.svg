@@ -1,0 +1,36 @@
+<svg class="hero-art" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of the American River widening into Lake Natoma between foothills, with the river's course drawn like a market line">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="sky-top"/><stop offset="1" class="sky-bot"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" class="w1"/><stop offset=".55" class="w2"/><stop offset="1" class="w1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" fill="url(#sky)"/>
+  <!-- distant foothills -->
+  <path class="hill3" d="M0 150 C120 110 210 128 300 118 S470 86 560 104 S740 132 830 110 S1010 78 1090 96 S1180 112 1200 108 V300 H0Z"/>
+  <path class="hill2" d="M0 178 C90 150 190 160 280 150 S450 128 540 146 S700 170 800 152 S980 126 1070 142 S1170 160 1200 156 V300 H0Z"/>
+  <!-- oak dots on the near hills -->
+  <g class="oak">
+    <circle cx="96" cy="176" r="5"/><circle cx="108" cy="179" r="4"/><circle cx="352" cy="160" r="5"/><circle cx="366" cy="163" r="3.5"/>
+    <circle cx="912" cy="150" r="5"/><circle cx="925" cy="153" r="4"/><circle cx="1118" cy="160" r="4.5"/>
+  </g>
+  <path class="hill1" d="M0 206 C110 184 230 196 330 188 S520 172 620 186 S820 206 930 192 S1110 176 1200 186 V300 H0Z"/>
+  <g transform="matrix(1 0 0 1.8 0 -196)">
+  <!-- river: narrow on the left, widening into Lake Natoma, narrowing again downstream -->
+  <path fill="url(#water)" d="M0 238 C80 230 150 236 220 230 C300 223 350 214 420 214 C500 214 540 226 600 226
+    C660 226 700 206 790 204 C880 202 960 214 1020 222 C1080 230 1140 236 1200 236 V258
+    C1140 258 1080 252 1020 246 C960 240 880 236 790 240 C700 244 660 262 600 262
+    C540 262 500 246 420 244 C350 242 300 252 220 256 C150 259 80 254 0 260Z"/>
+  <!-- shimmer -->
+  <g class="shimmer">
+    <path d="M700 222 h46"/><path d="M820 220 h30"/><path d="M880 228 h52"/><path d="M450 230 h34"/><path d="M1060 240 h28"/>
+  </g>
+  <!-- the river's course drawn as a market line -->
+  <path class="trace" d="M0 249 C70 244 150 247 220 243 C300 238 350 229 420 229 C500 229 540 244 600 244
+    C660 244 700 222 790 222 C880 222 960 230 1020 234 C1080 238 1140 246 1200 246"/>
+  </g>
+  <g class="pts"><circle cx="420" cy="216.2" r="4"/><circle cx="600" cy="243.2" r="4"/><circle cx="790" cy="203.6" r="4"/><circle cx="1020" cy="225.2" r="4"/></g>
+  <path class="hill0" d="M0 270 C160 262 320 274 480 270 S800 262 960 270 S1140 278 1200 272 V300 H0Z"/>
+</svg>

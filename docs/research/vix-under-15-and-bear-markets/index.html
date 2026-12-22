@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A VIX under 15 has never coincided with an S&amp;P 500 down 10% | Natoma Macro</title>
+<meta name="description" content="What volatility can and can&#x27;t tell you about bear markets, tested on real VIX since 1990 and a reconstructed VIX back to 1928.">
+<meta name="author" content="Jeff Robinson">
+<link rel="canonical" href="https://natomamacro.com/research/vix-under-15-and-bear-markets/">
+<meta property="og:title" content="A VIX under 15 has never coincided with an S&amp;P 500 down 10%"><meta property="og:description" content="What volatility can and can&#x27;t tell you about bear markets, tested on real VIX since 1990 and a reconstructed VIX back to 1928.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://natomamacro.com/research/vix-under-15-and-bear-markets/"><meta property="og:image" content="https://natomamacro.com/static/img/hero_natoma.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Natoma Macro" href="/feed.xml">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+
+</head><body>
+<header class="top"><div class="wrap"><a class="brand" href="/"><svg class="mark" viewBox="0 0 28 20" aria-hidden="true"><path d="M1 13 C6 13 8 7 13 7 S19 12 27 6" /><path class="m2" d="M1 18 C7 18 10 14 15 14 S21 17 27 13"/></svg>Natoma Macro</a><nav><a href="/">Home</a><a href="/model/">Market model</a><a href="/research/" class=on>Research</a><a href="/about/">About</a></nav></div></header>
+<main class="wrap"><article class="post"><div class="meta">By Jeff Robinson · Dec 21, 2026 <span class="tag">Volatility</span><span class="tag">Bear markets</span></div><h1>A VIX under 15 has never coincided with an S&amp;P 500 down 10%</h1><p class="lede">What volatility can and can&#x27;t tell you about bear markets, tested on real VIX since 1990 and a reconstructed VIX back to 1928.</p><p>A common shortcut says "VIX is low, so this can't be a bear market." I tested how true that is, and where it stops being true. I used real VIX data from 1990 and a synthetic VIX for 1928–1989, rebuilt from the S&amp;P's own price swings. That model fits the real VIX with an R² of about 0.82 since 1990, and its typical error is ±15–20%.</p>
+
+<h2>The part that holds: low VIX means "not in a bear right now"</h2>
+<div class="key">From 1962 to 2026, the VIX never closed under 15 while the S&amp;P 500 was 10% or more below its 52-week high. That held for the real data (1990–2026) and for the synthetic data (1962–1989).</div>
+<ul>
+<li>Since 1990, only <b>1 of 1,214</b> bear-market days had a VIX close under 15. It was February 19, 2020, the peak day itself.</li>
+<li>After the S&amp;P had fallen 10% from its peak: <b>0 of 1,126</b> days.</li>
+</ul>
+<p>So a sub-15 VIX is a strong "not in a bear today" reading. It is <b>not</b> a safety signal: bears start from calm markets. VIX was near 10 before the 2007 peak and at 14 on the 2020 peak day.</p>
+
+<h2>The part that fails: mid-to-high teens doesn't rule a bear out</h2>
+<p>How low did VIX go <i>inside</i> bear markets, once the S&amp;P was already down 10%? I checked 19 bears since 1929.</p>
+<div class="tbl"><table><thead><tr><th>Bear</th><th>Decline</th><th>Lowest VIX after −10%</th><th>When</th></tr></thead><tbody>
+<tr><td>2000–2002</td><td>−49%</td><td>16.3</td><td>Aug 2000</td></tr>
+<tr><td>2007–2009</td><td>−57%</td><td>15.8 (intraday)</td><td>May 2008</td></tr>
+<tr><td>2020</td><td>−34%</td><td>24.9</td><td>Mar 2020</td></tr>
+<tr><td>2022</td><td>−25%</td><td>18.5</td><td>Apr 2022</td></tr>
+<tr><td>All 19 bears (median)</td><td></td><td>≈ 18</td><td>middle half 15.6–20.7</td></tr>
+</tbody></table></div>
+<p>The long, grinding bears (2000–02, 2007–09, 2022, 1973–74, 1980–82) all saw VIX back at roughly 15.6–20 during bear-market rallies. Some got there even after the index was down 20%: 17.0 in March 2002, 18.6 in August 2008, 19.1 in August 2022. Only fast crash bears (1987, 2020) kept VIX high throughout.</p>
+
+<h2>Can VIX define a bear market better than "down 20%"?</h2>
+<p>I compared the classic −20% rule with a run-up-adjusted rule and two VIX-based rules, all applied in real time.</p>
+<div class="tbl"><table><thead><tr><th>1990–2026</th><th>Time in "bear"</th><th>False bears</th><th>Decline already gone when flagged</th><th>Sharpe (cash in bear)</th></tr></thead><tbody>
+<tr><td>Buy and hold</td><td>–</td><td>–</td><td>–</td><td>0.46</td></tr>
+<tr><td>Classic −20%</td><td>7%</td><td>0</td><td>63%</td><td>0.53</td></tr>
+<tr><td>Run-up adjusted</td><td>11%</td><td>2</td><td>53%</td><td>0.48</td></tr>
+<tr><td>VIX floor (63-day low ≥ 18)</td><td>36%</td><td>2</td><td>–</td><td>0.52</td></tr>
+</tbody></table></div>
+<p>No alternative beat the classic rule on every count. The VIX rules worked as <b>risk dials</b>: they cut the worst drawdown to about −34%. But they labelled long stretches like 1997–2000 and 2020–21 as "bear" while stocks kept rising.</p>
+
+<h2>A practical framework: two axes, not one</h2>
+<ul>
+<li><b>Trend axis (price):</b> is the S&amp;P 20% or more off its high? That's late, but it has never given a false alarm since 1990.</li>
+<li><b>Stress axis (VIX):</b> calm when the 63-day VIX low is 15 or under; stressed when it's 18 or over, or when the 63-day average is 25 or over.</li>
+<li><b>The quick check:</b> a VIX close under 15 means "not in a bear now." A VIX of 16–19 tells you nothing on its own. It fits both a correction that is ending and a bear-market rally.</li>
+</ul>
+
+<p class="meta">Data: Cboe VIX (1990+), S&amp;P 500 daily closes (1928+). Bears are peak-to-trough declines of 20% or more on closing prices; legs separated by short rallies are merged. Synthetic VIX values carry about ±20% error.</p><aside class="subbox"><div><b>Get new research by email</b><p>One short email when a new study is published, with the key finding and a link. Free; unsubscribe anytime.</p></div><form class="subform" action="https://buttondown.com/api/emails/embed-subscribe/natomamacro" method="post" target="_blank"><label class="sr" for="bd-email">Email</label><input id="bd-email" type="email" name="email" placeholder="you@example.com" required><input type="hidden" value="1" name="embed"><button class="btn" type="submit">Subscribe</button></form></aside><aside class="authorbox"><div class="ab-mark"><svg viewBox="0 0 28 20" aria-hidden="true"><path d="M1 13 C6 13 8 7 13 7 S19 12 27 6" /><path class="m2" d="M1 18 C7 18 10 14 15 14 S21 17 27 13"/></svg></div><div><b>About the author</b><p>Jeff Robinson is a private swing trader in the Sacramento area. He writes down the rules for each study before looking at the results, and publishes the misses as well as the hits. <a href="/about/">More</a> · <a href="https://www.linkedin.com/in/jeffrey-robinson-8a253696">LinkedIn</a></p></div></aside><p class="note">Research for education only, not investment advice. Historical and backtested results are hypothetical and do not predict future results.</p></article><section><h2>More research</h2><div class="cards"><a class="card" href="/research/natural-gas-and-the-vix/"><img src="/static/img/ng_crossings_vix_since2021.jpg" alt="" loading="lazy"><div><div class="meta">Dec 22, 2026 <span class="tag">Energy &amp; AI</span><span class="tag">Volatility</span></div><h3>Natural gas and the VIX since 2021: a pattern worth watching</h3><p>Since mid-2021, natural gas breaking to new dollar levels has usually been followed by a VIX spike. The evidence is suggestive, not proven. Here are the numbers.</p></div></a><a class="card noimg" href="/research/sector-washouts-snapback/"><div><div class="meta">Dec 22, 2026 <span class="tag">Breadth</span></div><h3>Sector washouts: the snapback is real, the &#x27;best sector&#x27; list isn&#x27;t</h3><p>When almost every stock in a sector is below its 50-day average, breadth nearly always swings back. But the sectors where this worked best in one decade didn&#x27;t repeat in the next.</p></div></a><a class="card" href="/research/dow-priced-in-gold/"><img src="/static/img/dow_gold_history_full_path.jpg" alt="" loading="lazy"><div><div class="meta">Dec 21, 2026 <span class="tag">Money supply</span><span class="tag">Valuation</span></div><h3>The Dow priced in gold, 1915 to today</h3><p>How many ounces of gold buy one Dow? Peaks, lows and where the ratio sits now.</p></div></a></div></section></main>
+<footer class="foot"><div class="wrap">
+<p>Natoma Macro publishes research and a rules-based model's record for education. Nothing here is investment advice or a recommendation to buy or sell any security. Backtested results are hypothetical. <a href="/disclaimer/">Full disclaimer</a> · <a href="/privacy/">Privacy</a> · <a href="/feed.xml">RSS</a></p>
+<p>© 2026 Jeff Robinson · Natoma Macro</p>
+</div></footer>
+</body></html>

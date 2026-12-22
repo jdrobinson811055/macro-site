@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The market model | Natoma Macro</title>
+<meta name="description" content="A rules-based bull/bear scorecard for the S&amp;P 500 that publishes one timestamped call after every close.">
+<meta name="author" content="Jeff Robinson">
+<link rel="canonical" href="https://natomamacro.com/model/">
+<meta property="og:title" content="The market model"><meta property="og:description" content="A rules-based bull/bear scorecard for the S&amp;P 500 that publishes one timestamped call after every close.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://natomamacro.com/model/"><meta property="og:image" content="https://natomamacro.com/static/img/hero_natoma.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Natoma Macro" href="/feed.xml">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+<script>window.CALLS={repo:"jdrobinson811055/scorecard-calls",branch:"main"};</script><script src="/static/model.js" defer></script><script src="/static/record.js" defer></script>
+</head><body>
+<header class="top"><div class="wrap"><a class="brand" href="/"><svg class="mark" viewBox="0 0 28 20" aria-hidden="true"><path d="M1 13 C6 13 8 7 13 7 S19 12 27 6" /><path class="m2" d="M1 18 C7 18 10 14 15 14 S21 17 27 13"/></svg>Natoma Macro</a><nav><a href="/">Home</a><a href="/model/" class=on>Market model</a><a href="/research/">Research</a><a href="/about/">About</a></nav></div></header>
+<main class="wrap"><h1>The market model</h1>
+<p class="lede">One call after every close: LONG or DEFENSIVE for the S&amp;P 500, from a fixed set of rules. The call is published before the next session opens, and the log can't be changed afterwards.</p>
+
+<div class="callbox"><div class="lbl">Latest call</div><div id="cb-call" class="big">loading…</div><div id="cb-sub" class="sub"></div><div id="cb-streak" class="streak"></div></div>
+
+<h2>How it works</h2>
+<ul>
+<li><b>Two sides.</b> Each night the model scores a fixed list of bull items and bear items. Every item comes from a study that was tested on its own first. They cover volatility, interest rates, money growth, market breadth and calendar effects. Stronger evidence earns more points.</li>
+<li><b>Bear points count extra.</b> The call is LONG only when bull points are more than 1.5 times bear points. Otherwise it is DEFENSIVE. Weighting the bear side more heavily made the model step aside earlier, at a small cost in return.</li>
+<li><b>Exposure.</b> LONG means the S&amp;P 500 (SPY) at 1x. When bear points are very low (1 or less) and SPY is above its 200-day average, a 2x tier is allowed, tracked here with the 2x ETF SSO. DEFENSIVE means T-bills.</li>
+<li><b>What is published.</b> The call, the exposure for the next session and the point totals. The individual items and their thresholds are not published.</li>
+<li><b>Rule changes.</b> The rules are being frozen as version 1.0. Any later change will be announced in advance with a new version number, and each past call stays tied to the rules in force when it was made.</li>
+</ul>
+
+<h2>Why you can trust the dates</h2>
+<p>A scheduled job adds each night's call to <code>calls.csv</code> in a public GitHub repository and pushes it right after the close. A copy of the file is also stamped with <a href="https://opentimestamps.org">OpenTimestamps</a>, which anchors it in the Bitcoin blockchain. That gives a second proof of when the call existed, independent of GitHub and of the author's computer.</p>
+<p><a data-gh="" href="https://github.com/jdrobinson811055/scorecard-calls">The call log on GitHub</a> · <a data-gh="/commits/main" href="https://github.com/jdrobinson811055/scorecard-calls/commits/main">commit history</a> · <a data-gh="/tree/main/proofs" href="https://github.com/jdrobinson811055/scorecard-calls/tree/main/proofs">timestamp proofs</a></p>
+
+<h2>The record</h2>
+<p id="ncalls"></p>
+<div class="tbl"><table><thead><tr><th>Date</th><th>Call</th><th>Next session</th><th>Bull</th><th>Bear</th><th>Stamped (PT)</th></tr></thead><tbody id="calls"><tr><td colspan="6">loading…</td></tr></tbody></table></div>
+<details><summary>Earlier live calls (Oct 30 – Dec 18, 2026, before timestamping began)</summary>
+<p class="meta">These were published in the author's daily notes but not timestamped here, so they can't be verified from the repository.</p>
+<div class="tbl"><table><thead><tr><th>Date</th><th>Call</th><th>Next session</th><th>Bull</th><th>Bear</th><th></th></tr></thead><tbody id="backfill"></tbody></table></div></details>
+
+<h2>Growth of $1: model vs SPY</h2>
+<div id="record" class="record"><p class="meta">Loading the record…</p></div>
+
+
+<h2>About the backtest</h2>
+<p>Before November 2, 2026 the chart above is the same rules replayed on history from June 2006 (the 2x ETF SSO's first full day). Costs of 2 basis points per change in exposure are included, and T-bill interest is earned when DEFENSIVE. Most of the edge came from being out of the market during large declines (2008, 2011, 2018, 2020, 2022), not from predicting each day. The 2x tier adds return but not risk-adjusted return, and its worst drawdown is larger. Use the buttons to compare any period, including the live record alone.</p>
+<p class="note"><b>Hypothetical performance disclosure.</b> Backtested results were produced by applying rules to historical data after the fact. Those rules were developed using the same history, so the results are in-sample and almost certainly better than real trading would have been. They do not reflect actual trading, taxes, slippage beyond the stated cost, or the effect of real money on decisions. No representation is made that any account will achieve similar results. Past performance, actual or hypothetical, does not predict future results. Nothing on this page is a recommendation to buy or sell any security.</p><aside class="subbox"><div><b>Get new research by email</b><p>One short email when a new study is published, with the key finding and a link. Free; unsubscribe anytime.</p></div><form class="subform" action="https://buttondown.com/api/emails/embed-subscribe/natomamacro" method="post" target="_blank"><label class="sr" for="bd-email">Email</label><input id="bd-email" type="email" name="email" placeholder="you@example.com" required><input type="hidden" value="1" name="embed"><button class="btn" type="submit">Subscribe</button></form></aside></main>
+<footer class="foot"><div class="wrap">
+<p>Natoma Macro publishes research and a rules-based model's record for education. Nothing here is investment advice or a recommendation to buy or sell any security. Backtested results are hypothetical. <a href="/disclaimer/">Full disclaimer</a> · <a href="/privacy/">Privacy</a> · <a href="/feed.xml">RSS</a></p>
+<p>© 2026 Jeff Robinson · Natoma Macro</p>
+</div></footer>
+</body></html>
