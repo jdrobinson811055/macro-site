@@ -111,7 +111,14 @@ def newsletter_files(arts):
         txt = (f"Subject: {html.unescape(a['title'])}\n\n{html.unescape(a['summary'])}\n\n"
                + (f"**Key finding:** {key}\n\n" if key else "")
                + f"[Read the full study, with charts and data]({link})\n\n"
-               f"The model's latest call and its timestamped record: {base}/model/\n\n"
+               f"**The market model:** a rules-based S&P 500 model publishes one call, LONG or DEFENSIVE, after every close. "
+               f"Each call is timestamped on GitHub before the next session opens, and the full record is public.\n\n"
+               f"A LONG call isn't a forecast that the next day will be up. It means the evidence of elevated risk isn't strong enough "
+               f"to step aside. Down days are normal in any market, and sitting through them is part of earning stocks' long-run return. "
+               f"DEFENSIVE means that evidence has built up enough to move to T-bills.\n\n"
+               f"Today's call updates automatically on the site each weekday at about 4:45 PM Pacific (7:45 PM Eastern), "
+               f"a little later if that night's update runs late.\n\n"
+               f"[See today's model call]({base}/model/)\n\n"
                f"---\n*{CFG['name']} publishes research for education only. Nothing here is investment advice.*\n")
         (out / f"{a['date']}-{a['slug']}.md").write_text(txt, encoding="utf-8")
         # X (Twitter) post kit for the same article: post text with the chart, link goes in the first reply
