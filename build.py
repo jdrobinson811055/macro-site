@@ -30,6 +30,16 @@ def u(path=""):
     return f"{ROOT}/{path}".replace("//", "/") if path else f"{ROOT}/"
 
 
+def contact_html():
+    c = (CFG.get("contact") or "").strip()
+    if "@" in c:
+        e = html.escape(c)
+        return f'<a href="mailto:{e}">{e}</a>'
+    if c:
+        return html.escape(c)
+    return "send me a message on LinkedIn" if CFG.get("linkedin") else "coming soon"
+
+
 def front(text):
     m = re.match(r"\s*<!--\s*(\{.*?\})\s*-->", text, re.S)
     if not m:
@@ -196,7 +206,7 @@ def main():
     # plain pages
     for f in sorted((HERE / "content" / "pages").glob("*.html")):
         meta, body = front(f.read_text(encoding="utf-8"))
-        body = body.replace("{{NAME}}", html.escape(CFG["name"])).replace("{{AUTHOR}}", html.escape(CFG.get("author", CFG["name"]))).replace("{{LINKEDIN}}", html.escape(CFG.get("linkedin", ""))).replace("{{CONTACT}}", html.escape(CFG.get("contact") or ("send me a message on LinkedIn" if CFG.get("linkedin") else "coming soon")))
+        body = body.replace("{{NAME}}", html.escape(CFG["name"])).replace("{{AUTHOR}}", html.escape(CFG.get("author", CFG["name"]))).replace("{{LINKEDIN}}", html.escape(CFG.get("linkedin", ""))).replace("{{CONTACT}}", contact_html())
         write(f"{f.stem}/index.html", page(meta["title"], body, f"{f.stem}/", meta.get("summary")))
 
     # home
