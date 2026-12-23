@@ -89,6 +89,15 @@ def subscribe_box():
     return ""
 
 
+# Default X hashtags per article tag (used when an article has no "hashtags" list). 2-3 per post works best on X.
+HASHTAGS = {
+    "Volatility": ["#VIX", "#Volatility"], "Bear markets": ["#BearMarket", "#SPX"], "Central banks": ["#Fed", "#CentralBanks"],
+    "Money supply": ["#M2", "#Macro"], "Valuation": ["#Valuation", "#Stocks"], "Energy & AI": ["#Energy", "#NatGas"],
+    "Breadth": ["#MarketBreadth", "#Stocks"], "Rates": ["#Bonds", "#Rates"], "Inflation": ["#Inflation", "#CPI"],
+    "Commodities": ["#Commodities", "#Oil"], "Sectors": ["#SectorRotation", "#Stocks"], "Gold": ["#Gold"],
+}
+
+
 def newsletter_files(arts):
     """Write a release kit per article to ./newsletter/ (git-ignored, never published): a ready-to-paste Buttondown email (.md) and an X post with the link for the first reply (x-*.txt)."""
     out = HERE / "newsletter"
@@ -110,10 +119,19 @@ def newsletter_files(arts):
         hook = key or html.unescape(a["summary"])
         custom = a.get("x", "").strip()
         tail = "\n\nFull study, data and method in the reply."
-        room = 280 - len(title) - 2 - len(tail)
-        if len(hook) > room:
-            hook = hook[:room - 1].rsplit(" ", 1)[0].rstrip(",;:") + "…"
-        post = custom if custom else f"{title}\n\n{hook}{tail}"
+        tags = a.get("hashtags") or list(dict.fromkeys(h for t in a.get("tags", []) for h in HASHTAGS.get(t, [])))[:3]
+        tagline = ("\n\n" + " ".join(tags)) if tags else ""
+        if custom:
+            post = custom
+        else:
+            room = 280 - len(title) - 2 - len(tail) - len(tagline)
+            if len(hook) > room:
+                hook = hook[:room - 1].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+            post = f"{title}\n\n{hook}{tail}"
+        while tags and len(post + tagline) > 280:   # drop hashtags (last first) rather than go over the limit
+            tags = tags[:-1]
+            tagline = ("\n\n" + " ".join(tags)) if tags else ""
+        post += tagline
         img = f"static/{a['image']}" if a.get("image") else "none for this article (the link preview card will show the site banner)"
         kit = (f"RELEASE KIT: {title}\n"
                f"Order: 1) push the site and open {link} to confirm it is live; "
