@@ -27,6 +27,29 @@
     return { tot: eq - 1, cagr: yrs > 0.9 ? Math.pow(eq, 1 / yrs) - 1 : null, dd };
   }
 
+  // Year-by-year table (model page only): shows the years the model lagged, to set expectations.
+  function yearly() {
+    const t = document.getElementById('yearly');
+    if (!t) return;
+    const sr = lev === '2x' ? D.s : D.s1, Y = {};
+    for (let i = 1; i < D.d.length; i++) {
+      const y = D.d[i].slice(0, 4);
+      if (!Y[y]) Y[y] = { m: 1, s: 1, inv: 0, n: 0, first: D.d[i] };
+      Y[y].m *= 1 + sr[i]; Y[y].s *= 1 + D.m[i]; Y[y].n++; if (D.x[i] > 0) Y[y].inv++;
+    }
+    const ys = Object.keys(Y).sort(), last = ys[ys.length - 1], first = ys[0];
+    let lag = 0, full = 0, rows = '';
+    for (const y of ys.slice().reverse()) {
+      const r = Y[y], m = r.m - 1, s = r.s - 1, df = (m - s) * 100;
+      const part = y === first ? ` <span class="yn">from ${fmtD(r.first)}</span>` : y === last ? ` <span class="yn">to ${fmtD(D.asof)}${D.live_start.startsWith(y) ? '; live from ' + fmtD(D.live_start) : ''}</span>` : '';
+      if (y !== first && y !== last) { full++; if (df < 0) lag++; }
+      rows += `<tr><td>${y}${part}</td><td>${fmtP(m)}</td><td>${fmtP(s)}</td><td class="${df >= 0 ? 'up' : 'dn'}">${(df >= 0 ? '+' : '−') + Math.abs(df).toFixed(1)}</td><td>${Math.round(100 * r.inv / r.n)}%</td></tr>`;
+    }
+    t.innerHTML = `<p class="yr-sum">${lev === '2x' ? '2x tier' : '1x'} version. The model trailed the S&amp;P 500 in <b>${lag} of ${full}</b> full calendar years. Most of its edge came from a few years with large declines it sat out; in strong, steady bull years it usually lags because it spends some days in T-bills.</p>
+      <div class="tbl"><table class="yr"><thead><tr><th>Year</th><th>Model (${lev === '2x' ? '2x tier' : '1x'})</th><th>S&amp;P 500 (SPY)</th><th>Difference (pts)</th><th>Time invested</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="rec-note">Total returns. Before ${fmtD(D.live_start)} every row is a <b>hypothetical backtest</b> of the same rules, not live trading. Includes 2 bp per change in exposure and T-bill interest while out. Follows the 1x / 2x switch on the chart above.</p>`;
+  }
+
   function draw() {
     const i0 = startIndex(), n = D.d.length;
     const sr = lev === '2x' ? D.s : D.s1;
@@ -75,6 +98,7 @@
       <div class="rec-figs">${fig('Total', fmtP(a.tot), fmtP(b.tot))}${a.cagr !== null ? fig('Per year', fmtP(a.cagr), fmtP(b.cagr)) : ''}${fig('Worst drop', fmtP(a.dd), fmtP(b.dd))}${fig('Time invested', Math.round(inv * 100) + '%', '100%')}</div>
       <p class="rec-note">${fmtD(dates[0])} to ${fmtD(D.asof)}. Before ${fmtD(D.live_start)} the line is a <b>hypothetical backtest</b> of the same rules; after it, the published live calls. Includes 2 bp per change in exposure and T-bill interest while out. Not investment advice; past results, real or hypothetical, do not predict future results.</p>`;
     el.querySelectorAll('.rec-btns button, .rec-lev .lk').forEach(b => b.onclick = () => { if (b.dataset.k === '1x' || b.dataset.k === '2x') lev = b.dataset.k; else range = b.dataset.k; draw(); });
+    yearly();
     const sv = el.querySelector('svg'), tip = el.querySelector('.tip'), hv = el.querySelector('.hov');
     sv.addEventListener('mousemove', e => {
       const r = sv.getBoundingClientRect(), px = (e.clientX - r.left) * W / r.width;

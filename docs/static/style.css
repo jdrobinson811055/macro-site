@@ -98,3 +98,8 @@ html,body{overflow-x:hidden}
 .sr{position:absolute;left:-9999px}
 @media (max-width:520px){.subform{width:100%;flex-wrap:wrap}.subform input[type=email]{flex:1}}
 .about-photo{margin:1.2rem 0}.about-photo img{width:100%;height:auto;border-radius:12px;border:0}
+
+.yr td,.yr th{text-align:right}.yr td:first-child,.yr th:first-child{text-align:left}
+.yr td.up{color:var(--pos);font-weight:600}.yr td.dn{color:var(--neg);font-weight:600}
+.yr .yn{font-size:.78em;color:var(--mut);font-weight:400}
+.yr-sum{margin:.4rem 0 .6rem}
