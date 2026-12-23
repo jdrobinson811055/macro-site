@@ -66,12 +66,15 @@
     const fig = (lab, va, vb) => `<div class="rf"><div class="rl">${lab}</div><div><b class="mc">${va}</b> <span class="sc">vs ${vb}</span></div></div>`;
     const btn = (k, t, cur) => `<button data-k="${k}" aria-pressed="${k === cur}">${t}</button>`;
     el.innerHTML = `<div class="rec-top"><div class="rec-btns">${RANGES.map(([k, t]) => btn(k, t, range)).join('')}</div>
-      <div class="rec-btns lev">${btn('1x', '1x', lev)}${btn('2x', '2x tier', lev)}</div></div>
+      <div class="rec-btns lev"><span class="levlbl">Sizing:</span>${btn('1x', '1x', lev)}${btn('2x', '2x tier', lev)}</div></div>
+      <p class="rec-lev">${lev === '2x'
+        ? `<b>Showing the 2x tier.</b> Same calls, but on the strongest LONG days (very few bear points and the S&amp;P 500 above its 200-day average) the model doubles up using SSO, a 2x S&amp;P 500 ETF. The darker shading marks those days. More return over time, but deeper drops. <button class="lk" data-k="1x">Show 1x</button>`
+        : `<b>Showing 1x.</b> The model's calls with no leverage: the S&amp;P 500 (SPY) when LONG, T-bills when DEFENSIVE. A second version doubles exposure on the strongest LONG days. <button class="lk" data-k="2x">Show the 2x tier</button>`}</p>
       <div class="rec-legend"><span class="lm"></span> Model (${lev === '2x' ? '2x tier in SSO' : '1x: SPY or T-bills'}) <span class="ls"></span> SPY buy and hold <span class="li"></span> invested</div>
       <div class="rec-chart">${svg}<div class="tip" style="display:none"></div></div>
       <div class="rec-figs">${fig('Total', fmtP(a.tot), fmtP(b.tot))}${a.cagr !== null ? fig('Per year', fmtP(a.cagr), fmtP(b.cagr)) : ''}${fig('Worst drop', fmtP(a.dd), fmtP(b.dd))}${fig('Time invested', Math.round(inv * 100) + '%', '100%')}</div>
       <p class="rec-note">${fmtD(dates[0])} to ${fmtD(D.asof)}. Before ${fmtD(D.live_start)} the line is a <b>hypothetical backtest</b> of the same rules; after it, the published live calls. Includes 2 bp per change in exposure and T-bill interest while out. Not investment advice; past results, real or hypothetical, do not predict future results.</p>`;
-    el.querySelectorAll('.rec-btns button').forEach(b => b.onclick = () => { if (b.dataset.k === '1x' || b.dataset.k === '2x') lev = b.dataset.k; else range = b.dataset.k; draw(); });
+    el.querySelectorAll('.rec-btns button, .rec-lev .lk').forEach(b => b.onclick = () => { if (b.dataset.k === '1x' || b.dataset.k === '2x') lev = b.dataset.k; else range = b.dataset.k; draw(); });
     const sv = el.querySelector('svg'), tip = el.querySelector('.tip'), hv = el.querySelector('.hov');
     sv.addEventListener('mousemove', e => {
       const r = sv.getBoundingClientRect(), px = (e.clientX - r.left) * W / r.width;

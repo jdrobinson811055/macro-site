@@ -67,7 +67,10 @@ html,body{overflow-x:hidden}
 @media (max-width:520px){.subbox{flex-direction:column;align-items:flex-start}}
 /* record chart */
 .rec-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:.4rem 0 .6rem}
-.rec-btns{display:flex;gap:4px;flex-wrap:wrap}
+.rec-btns{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.levlbl{font:.82rem -apple-system,"Segoe UI",Roboto,sans-serif;color:var(--mut);margin-right:2px}
+.rec-lev{font:.86rem/1.5 -apple-system,"Segoe UI",Roboto,sans-serif;background:rgba(31,95,191,.06);border-left:3px solid var(--acc,#1f5fbf);padding:.5rem .75rem;margin:.2rem 0 .6rem;border-radius:0 4px 4px 0}
+.rec-lev .lk{background:none;border:0;padding:0;color:var(--acc,#1f5fbf);text-decoration:underline;cursor:pointer;font:inherit;white-space:nowrap}
 .rec-btns button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .rec-legend{font:.82rem -apple-system,"Segoe UI",Roboto,sans-serif;color:var(--mut);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .rec-legend span{display:inline-block;width:16px;height:3px;border-radius:2px;margin-left:6px}
