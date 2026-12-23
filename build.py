@@ -90,7 +90,7 @@ def subscribe_box():
 
 
 def newsletter_files(arts):
-    """Write a ready-to-paste email (Markdown) per article to ./newsletter/ (not published). Paste into Buttondown."""
+    """Write a release kit per article to ./newsletter/ (git-ignored, never published): a ready-to-paste Buttondown email (.md) and an X post with the link for the first reply (x-*.txt)."""
     out = HERE / "newsletter"
     out.mkdir(exist_ok=True)
     base = CFG["base_url"].rstrip("/")
@@ -105,6 +105,25 @@ def newsletter_files(arts):
                f"The model's latest call and its timestamped record: {base}/model/\n\n"
                f"---\n*{CFG['name']} publishes research for education only. Nothing here is investment advice.*\n")
         (out / f"{a['date']}-{a['slug']}.md").write_text(txt, encoding="utf-8")
+        # X (Twitter) post kit for the same article: post text with the chart, link goes in the first reply
+        title = html.unescape(a["title"])
+        hook = key or html.unescape(a["summary"])
+        custom = a.get("x", "").strip()
+        tail = "\n\nFull study, data and method in the reply."
+        room = 280 - len(title) - 2 - len(tail)
+        if len(hook) > room:
+            hook = hook[:room - 1].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+        post = custom if custom else f"{title}\n\n{hook}{tail}"
+        img = f"static/{a['image']}" if a.get("image") else "none for this article (the link preview card will show the site banner)"
+        kit = (f"RELEASE KIT: {title}\n"
+               f"Order: 1) push the site and open {link} to confirm it is live; "
+               f"2) post on X; 3) publish the Buttondown email ({a['date']}-{a['slug']}.md).\n"
+               f"Only link pages that are already live.\n\n"
+               f"=== X POST ({len(post)}/280 chars) ===\n{post}\n\n"
+               f"Attach image: {img}\n\n"
+               f"=== FIRST REPLY ===\nFull study: {link}\n"
+               f"Free email list (new studies + the model's record): {base}/\n")
+        (out / f"x-{a['date']}-{a['slug']}.txt").write_text(kit, encoding="utf-8")
 
 
 NAV = [("", "Home"), ("model/", "Market model"), ("research/", "Research"), ("about/", "About")]
