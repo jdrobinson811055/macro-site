@@ -1,0 +1,43 @@
+<!-- {"title": "Every chart pattern can be made from coin flips", "date": "2026-12-30", "summary": "Head and shoulders, double tops, breakouts, golden crosses: all of them appear in pure coin flips, and on coin flips none of them predicts anything. That's the baseline a real pattern has to beat.", "tags": ["Method", "Technical analysis"], "image": "img/coin_flip_patterns.jpg", "hashtags": ["#TechnicalAnalysis", "#Trading", "#StockMarket"], "x": "I flipped a coin 2 million times and ran a pattern detector on it.\n\nHead & shoulders, double tops, breakouts, golden crosses: about 200,000 of them.\n\nEach \"worked\" 41% of the time. So did any random point.\n\nTry the lab in reply."} -->
+<p>Draw a line that goes up one step on heads and down one step on tails. Do it 500 times and you get something that looks a lot like a stock chart: trends, ranges, breakouts, a head and shoulders or two. None of it means anything. The question is what that tells us about the same shapes on real charts.</p>
+
+<div class="key">On 2,000 simulated charts of 1,000 coin flips each, a detector found about 200,000 classic chart patterns. Every one of them "worked" over the next 20 flips about 41% of the time, the same as a random point with no pattern at all. A pattern on a real chart is only evidence if it does better than that.</div>
+
+<h2>The test</h2>
+<p>Each chart is a running total of fair coin flips: +1 for heads, −1 for tails. I scanned each one for eight well-known setups, using only data that would have been visible at the time, then recorded where the line went over the next 20 flips. "Worked" means it moved the way the pattern is supposed to predict.</p>
+<figure><img src="../../static/img/coin_flip_patterns.jpg" alt="Top: a 500-flip coin-flip chart with a double top, breakout, breakdown and head and shoulders marked. Bottom: bar chart showing each of eight patterns worked 41-43% of the time over the next 20 flips, the same as a random point (41%)." loading="lazy"><figcaption>Top: one run of 500 flips with patterns marked. Bottom: how often each pattern moved the expected way over the next 20 flips.</figcaption></figure>
+
+<div class="tbl"><table><thead><tr><th>Pattern (what it's supposed to say)</th><th>Times found</th><th>Worked</th><th>Went the other way</th><th>t-stat</th></tr></thead><tbody>
+<tr><td>Breakout to a 50-flip high (up)</td><td>25,364</td><td>41%</td><td>41%</td><td>−0.3</td></tr>
+<tr><td>Golden cross, 10 over 30 (up)</td><td>37,107</td><td>41%</td><td>42%</td><td>−1.1</td></tr>
+<tr><td>Double bottom (up)</td><td>12,785</td><td>41%</td><td>41%</td><td>−1.6</td></tr>
+<tr><td>Bounce off triple-tested support (up)</td><td>48,362</td><td>41%</td><td>41%</td><td>+1.5</td></tr>
+<tr><td>Breakdown to a 50-flip low (down)</td><td>25,643</td><td>41%</td><td>41%</td><td>+0.3</td></tr>
+<tr><td>Death cross, 10 under 30 (down)</td><td>37,140</td><td>41%</td><td>41%</td><td>+0.7</td></tr>
+<tr><td>Double top (down)</td><td>12,598</td><td>41%</td><td>41%</td><td>−0.1</td></tr>
+<tr><td>Head and shoulders (down)</td><td>2,045</td><td>43%</td><td>39%</td><td>−1.1</td></tr>
+<tr><td><b>Any random point, no pattern</b></td><td>188,000</td><td>41% up</td><td>41% down</td><td>−0.8</td></tr>
+</tbody></table></div>
+<p>The rest (about 18%) end exactly flat, since 20 coin flips can sum to zero. The t-statistics all sit between −2 and +2, which is what chance produces. The head and shoulders looks slightly better, but it's the rarest pattern and its edge is well inside the noise.</p>
+
+<h2>Why random flips look like a market</h2>
+<ul>
+<li><b>Running totals trend.</b> Each flip is independent, but each point on the line sits next to the last one, so the line produces long climbs, slides and plateaus with no memory in the steps.</li>
+<li><b>Streaks are common.</b> In 500 flips the longest run of one side is usually 8 or 9. On a chart a streak reads as a breakout or a capitulation.</li>
+<li><b>Levels repeat by arithmetic.</b> A line that wanders between two values has to revisit them, so "support" with three or four touches shows up on almost every run.</li>
+<li><b>We remember the hits.</b> The eye, like the detector, finds shapes after the fact. Whether a shape is useful depends only on what happens next.</li>
+</ul>
+
+<h2>Try it yourself</h2>
+<p>The <a href="../../coin-flips/">coin-flip chart lab</a> lets you flip new runs, see the patterns it finds, and rerun the test with your own number of charts. It runs in your browser.</p>
+
+<!-- ad -->
+
+<h2>What it does and doesn't mean</h2>
+<ul>
+<li><b>It doesn't prove chart reading is useless.</b> Real prices aren't coin flips: volatility clusters, crashes are bigger than a coin can produce, and stocks drift up over time. Some price effects survive careful testing.</li>
+<li><b>It sets the bar.</b> If a pattern shows up just as often in coin flips, seeing it on a chart is not evidence by itself. It earns trust only by beating a no-pattern baseline on data it wasn't designed on.</li>
+<li><b>Most don't clear it.</b> When I tested published rules on real futures and stocks with that standard, several popular ones came out close to zero, including support-and-resistance "flip" trades and trend templates. That's why every study on this site is compared with "all days" and written down before the results are seen.</li>
+</ul>
+
+<p class="meta">Simulation: 2,000 charts of 1,000 fair ±1 coin flips; patterns detected using only data available at each point (swing highs and lows confirmed 6 flips later); outcome = change over the next 20 flips. "Worked" = moved in the pattern's expected direction. t-statistic = average next-20 change divided by its standard error. Nothing here is investment advice.</p>

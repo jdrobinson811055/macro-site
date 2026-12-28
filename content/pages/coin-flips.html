@@ -1,0 +1,66 @@
+<!-- {"title": "Coin-flip chart lab", "summary": "Flip a coin, watch chart patterns appear, then test whether any of them predicts what comes next. An interactive tool from Natoma Macro."} -->
+<style>
+.cf{--cf-up:#0f8a6c;--cf-dn:#c2502b;--cf-line:#1b1d21;--cf-acc:#1f5fbf;--cf-mut:#5d6470;--cf-rule:#e3e1db;--cf-bg:#fbfaf7}
+.cf .panel{border:1px solid var(--cf-rule);border-radius:10px;padding:14px;margin:18px 0;background:var(--cf-bg)}
+.cf .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0}
+.cf button,.cf select,.cf input{font:inherit;font-size:14px;padding:6px 11px;border:1px solid var(--cf-rule);border-radius:7px;background:#fff;color:var(--cf-line)}
+.cf button{cursor:pointer}.cf button.primary{background:var(--cf-acc);color:#fff;border-color:transparent}
+.cf button:disabled{opacity:.5}
+.cf label{font-size:13px;color:var(--cf-mut);display:flex;gap:6px;align-items:center}
+.cf svg.main{width:100%;height:auto;display:block}
+.cf .tape{font-family:ui-monospace,monospace;font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--cf-mut)}
+.cf .h{color:var(--cf-up)}.cf .t{color:var(--cf-dn)}
+.cf .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.cf .chip{border:1px solid var(--cf-rule);border-radius:8px;padding:8px 10px;font-size:13px;background:#fff}
+.cf .chip b{display:block}
+.cf .tbl{overflow-x:auto}
+.cf table{border-collapse:collapse;width:100%;font-size:14px;min-width:620px}
+.cf th,.cf td{padding:7px 9px;border-bottom:1px solid var(--cf-rule);text-align:right;font-variant-numeric:tabular-nums}
+.cf th:first-child,.cf td:first-child{text-align:left}
+.cf td small{display:block;color:var(--cf-mut)}
+.cf .prog{height:4px;background:var(--cf-rule);border-radius:2px;overflow:hidden}.cf .prog i{display:block;height:100%;width:0;background:var(--cf-acc)}
+.cf .note{font-size:13px;color:var(--cf-mut)}
+.cf .verdict{font-weight:600;margin:8px 0}
+</style>
+<div class="cf">
+<p class="lede">Each step is one fair coin toss: heads moves the line up 1, tails moves it down 1. Nothing else goes in. A detector then marks the shapes chart traders look for, and the test lab checks whether any of them predicts the next 20 flips. The write-up is <a href="/research/coin-flip-chart-patterns/">here</a>.</p>
+
+<section class="panel">
+  <div class="bar" style="justify-content:space-between">
+    <h2 style="margin:0">One run of flips</h2>
+    <div class="bar">
+      <label for="cf-len">Flips <select id="cf-len"><option>250</option><option selected>500</option><option>1000</option></select></label>
+      <label for="cf-seed">Seed <input id="cf-seed" style="width:90px"></label>
+      <button id="cf-again" class="primary">Flip a new run</button>
+    </div>
+  </div>
+  <div class="tape" id="cf-tape"></div>
+  <svg id="cf-chart" class="main" viewBox="0 0 1000 400" role="img" aria-label="Running total of coin flips with detected chart patterns"></svg>
+  <p class="note">Black: running total. Grey: 10- and 30-flip moving averages. Blue dashed: levels touched 3+ times ("support/resistance"). Green and red dots: bullish- and bearish-looking patterns.</p>
+  <div class="chips" id="cf-found"></div>
+</section>
+
+<section class="panel">
+  <div class="bar" style="justify-content:space-between">
+    <h2 style="margin:0">Test lab: does the pattern predict the next 20 flips?</h2>
+    <div class="bar">
+      <label for="cf-n">Charts <select id="cf-n"><option>200</option><option selected>500</option><option>2000</option></select></label>
+      <button id="cf-run" class="primary">Run the test</button>
+    </div>
+  </div>
+  <p class="note">Generates fresh 1,000-flip charts, finds every pattern, and records where the line went over the next 20 flips. The last row is every 10th point on every chart, with no pattern at all. Runs in your browser; 2,000 charts takes a few seconds.</p>
+  <div class="prog"><i id="cf-pbar"></i></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Pattern</th><th>Times seen</th><th>Avg next 20</th><th>t-stat</th><th>Worked</th><th>Went the other way</th></tr></thead>
+    <tbody id="cf-tbody"><tr><td colspan="6">Press "Run the test".</td></tr></tbody>
+  </table></div>
+  <div class="verdict" id="cf-verdict"></div>
+  <p class="note">A fair coin ends the next 20 flips up about 41% of the time, down 41% and exactly flat 18%, whatever came before. A t-stat between about −2 and +2 is what chance produces; with eight patterns tested, one landing slightly outside is also expected.</p>
+</section>
+
+<section class="panel">
+  <h2 style="margin-top:0">What this does and doesn't show</h2>
+  <p>Real prices aren't coin flips: volatility clusters, there's long-run drift, and a few effects survive careful testing. The coin is the null hypothesis. A pattern deserves trust only if it does better than this baseline on data it wasn't designed on.</p>
+</section>
+</div>
+<script src="/static/coinflip.js" defer></script>
