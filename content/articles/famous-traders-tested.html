@@ -1,0 +1,46 @@
+<!-- {"title": "Famous traders' rules, tested: almost none beat the market as written", "date": "2026-12-31", "summary": "I coded the published rules of the Turtles, Darvas, Livermore, Wyckoff, Weinstein, Minervini, O'Neil, Zweig, DeMark and others exactly as written and tested them on decades of data. Almost none beat a simple benchmark once the rules were mechanical. What they mostly do is cut drawdowns or reproduce plain trend-following.", "tags": ["Method", "Technical analysis"], "image": "img/famous_traders_tested.jpg", "hashtags": ["#Trading", "#StockMarket", "#Investing"], "x": "I coded famous traders' published rules exactly as written: Darvas, Livermore, Wyckoff, Weinstein, Minervini, the Turtles.\n\nAlmost none beat a simple benchmark.\n\nThe timing rules cut drawdowns but cost return. One rule passed. Study in reply."} -->
+<p>Trading books are full of rules from legendary traders: buy the breakout from a Darvas box, wait for Livermore's pivotal point, trade only in Weinstein's Stage 2. I took the rules as their authors published them, coded them so there was no room for judgment, and tested them on decades of data. The rules were written down before any result was seen.</p>
+
+<div class="key">Of more than a dozen famous traders' published rules, none beat a simple benchmark once coded exactly as written. The stock-picking rules matched or lagged an equal-weight basket of the same stocks. The market-timing rules cut drawdowns but gave up return. The futures systems reproduced plain trend-following. The one exception, Walter Deemer's breakaway-momentum signal, gets its own post.</div>
+
+<h2>The stock-picking rules</h2>
+<p>Each rule was scored against the average stock over the same holding period, so a rising market doesn't flatter it. Costs of 0.2% per round trip are included.</p>
+<figure><img src="../../static/img/famous_traders_tested.jpg" alt="Bar chart of six famous traders' stock rules versus the average stock per trade: Darvas boxes -0.69%, Livermore pivotal point -0.24%, Wyckoff spring -0.14%, Weinstein stage 2 breakout -0.10%, Granville OBV divergence -0.01%, Elder triple screen +0.03%." loading="lazy"><figcaption>Average return per trade minus an equal-weight basket of the same stocks over the same period, US stocks 2000–2026.</figcaption></figure>
+<ul>
+<li><b>Darvas boxes</b> (buy the breakout from a box near a 52-week high, stop at the box bottom): −0.69% per trade over 14,196 trades, negative in both halves of the sample. The tight box-bottom stop cuts winners early.</li>
+<li><b>Livermore's pivotal point</b> (buy the first close back above a prior high after a 10% pullback): −0.24% per trade, about the same as buying at random.</li>
+<li><b>Wyckoff springs, Weinstein Stage 2 breakouts, Granville's on-balance-volume divergences, Elder's triple screen:</b> all within a few hundredths of a percent of zero.</li>
+<li><b>Minervini's trend template with breakouts:</b> stocks passing the template had forward returns no better than other stocks, and a portfolio built on the rules made 3.8–5.7% a year against 11.4% for SPY over the same period.</li>
+</ul>
+
+<h2>The market-timing rules</h2>
+<div class="tbl"><table><thead><tr><th>Rule</th><th>What it did</th></tr></thead><tbody>
+<tr><td>Paul Tudor Jones's 200-day rule (S&amp;P 500 above its 200-day average, otherwise T-bills)</td><td>Worst drawdown −26% vs −57% for buy and hold, but less return since 1988 (6.8% vs 9.2% a year)</td></tr>
+<tr><td>Martin Zweig's 4% model</td><td>Cut drawdowns by about a third, at a cost of 2–5 points of return a year</td></tr>
+<tr><td>Zweig's "don't fight the Fed"</td><td>Strong from 1960 to 1989, nothing since 1990</td></tr>
+<tr><td>William O'Neil's follow-through day</td><td>Every major bottom had one, but 59% of them failed. A rally attempt without one almost always failed</td></tr>
+<tr><td>Tom DeMark's TD Sequential</td><td>"9" setups: no edge. "13" signals: a small positive hint (t about 1)</td></tr>
+<tr><td>Turn dates, Fibonacci and anniversary dates</td><td>Turns happened on them at the normal base rate, about 39%</td></tr>
+</tbody></table></div>
+<p>The drawdown-cutting rules are not useless. Stepping aside in long declines is valuable, and that is also what the <a href="../../model/">market model</a> on this site is built to do. But none of these rules improved returns, and that's the claim usually made for them.</p>
+
+<h2>The futures systems</h2>
+<p>The Turtle rules of Richard Dennis and William Eckhardt, and Ed Seykota's moving-average crossover, were tested on 38–43 futures markets from 2010 to 2026. Both came out at a Sharpe ratio of about 0.1, the same as a plain 12-month trend-following benchmark. With the original position-size limits, the Turtle system ran about 58% annual volatility and a drawdown close to −97%.</p>
+
+<h2>Why the legends did better than their rules</h2>
+<ul>
+<li><b>What's in a book isn't the whole method.</b> These traders made judgment calls on which setups to take, how much to bet, and when to step aside. Sizing and selection probably did more of the work than the entry pattern.</li>
+<li><b>Survivorship.</b> We remember the traders whose records were spectacular. Many people traded the same patterns and are forgotten.</li>
+<li><b>Edges fade once published.</b> Zweig's Fed rule is the clearest example: strong for thirty years, then nothing.</li>
+<li><b>Costs.</b> Many of these rules trade often with tight stops. A small edge before costs disappears after them.</li>
+</ul>
+
+<h2>What to take from it</h2>
+<ul>
+<li>A famous name is not evidence. Test the mechanical version before trusting it.</li>
+<li>The useful parts are mostly things already known: trend-following and stepping aside in long declines.</li>
+<li>This is a test of the published rules, not a judgment of anyone's actual trading record.</li>
+</ul>
+
+<!-- ad -->
+<p class="meta">Data: US stocks 2000–2026 (today's listed stocks, price ≥ $5 and ≥ $5M average daily volume, so delisted names are missing, which flatters the results), S&amp;P 500 index from 1950, and futures 2010–2026. Rules were fixed in advance; stock results are net of 0.2% round-trip costs and measured against an equal-weight basket of the same stocks. Hypothetical backtest: results come from applying rules to past data after the fact and do not represent actual trading. Nothing here is investment advice.</p>
