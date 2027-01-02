@@ -1,0 +1,55 @@
+<!-- {"title": "The market model's 2026: a small miss, and why the rules aren't changing", "date": "2027-01-01", "summary": "The market model finished 2026 at +6.4% against +7.3% for the S&P 500, with a smaller drawdown and less volatility. I tested 56 rule changes to see whether a fix would have helped this year without hurting the long-run record. None did in a way that stands out from chance, so the rules stay frozen at version 1.0 and the live record is what gets judged in 2027.", "tags": ["Market model", "Method"], "image": "img/market_model_2026_review.jpg", "hashtags": ["#StockMarket", "#Investing", "#SPX"], "x": "Our market model in 2026: +6.4% vs the S&P 500's +7.3%, with a smaller drawdown.\n\nI tested 56 rule changes. None clearly helped this year without hurting the long-run record.\n\nNo overhaul. Rules stay frozen; we track it live through 2027."} -->
+<p>The <a href="../../model/">market model</a> on this site makes one call after every close: LONG or DEFENSIVE (T-bills). 2026 was its first year in public, with live calls starting November 2. Here is how the year went, what went wrong, and why I am not changing the rules.</p>
+
+<div class="key">The model finished 2026 at +6.4%, against +7.3% for the S&amp;P 500, with a slightly smaller drawdown and about a quarter less volatility. In its first two months of live calls it lost 3.7% while the S&amp;P 500 lost 4.0%. I tested 56 single changes to the rules. None improved 2026 without hurting the long-run record by more than chance would explain, so there is no overhaul. The rules stay frozen at version 1.0, and 2027 will be judged on live calls.</div>
+
+<h2>The year in numbers</h2>
+<figure><img src="../../static/img/market_model_2026_review.jpg" alt="Line chart of 2026 growth: the model (LONG 1x or T-bills) ends the year up 6.4% and the S&amp;P 500 (SPY) up 7.3%. Shaded DEFENSIVE periods include much of March, when the S&amp;P fell about 9% from its January high, and late August to mid-October, when it drifted sideways. Live calls begin November 2." loading="lazy"><figcaption>Growth of the model (LONG 1x or T-bills) vs SPY in 2026. Shaded days were DEFENSIVE. Before November 2 the line is a hypothetical backtest of the same rules.</figcaption></figure>
+<div class="tbl"><table><thead><tr><th></th><th>Model (1x)</th><th>S&amp;P 500 (SPY)</th></tr></thead><tbody>
+<tr><td>2026 return</td><td>+6.4%</td><td>+7.3%</td></tr>
+<tr><td>Worst drawdown</td><td>−11.1%</td><td>−11.6%</td></tr>
+<tr><td>Volatility (annualized)</td><td>12.3%</td><td>15.9%</td></tr>
+<tr><td>Days in T-bills</td><td>109 of 251 (43%)</td><td>—</td></tr>
+<tr><td>Live calls only (Nov 2 – Dec 31, 42 sessions)</td><td>−3.7%, worst drawdown −8.5%</td><td>−4.0%, worst drawdown −10.2%</td></tr>
+</tbody></table></div>
+<p>Adjusted for risk, the model was slightly ahead: a similar return with about a quarter less volatility. The 2x tier, which is allowed only when risk readings are very low and the S&amp;P 500 is above its 200-day average, ran for 18 days in the spring and finished the year at +0.9%. It was never active during the live period.</p>
+
+<h2>What went right and what went wrong</h2>
+<ul>
+<li><b>Being out cost almost nothing over the year.</b> On the 109 days the model was in T-bills, the S&amp;P 500 gained 1.8% in total, about what the T-bills themselves paid. The model stepped aside for much of the February–March decline, when the index fell about 9% from its January high, and in a long sideways stretch from late August to mid-October.</li>
+<li><b>The gap came from a few days in a choppy correction.</b> The model was DEFENSIVE on November 20, when SPY fell 3.6%, and stayed out on November 23, when it rose 4.7%. It was LONG on November 5, when SPY fell 4.4%. A model that steps aside on evidence will sometimes step aside just before a rebound, especially in a sharp, V-shaped correction.</li>
+<li><b>This is the kind of year it is expected to lag.</b> The model doesn't try to predict each day. Its edge comes from being out during large, sustained declines. In a year with an 11% correction and no bear market, there was little to avoid.</li>
+</ul>
+
+<h2>Would an overhaul have helped?</h2>
+<p>After a year that lags, the temptation is to tune the rules until the past year looks better. So I tested every simple fix, one change at a time, and checked each against both 2026 and the full history since 2006:</p>
+<ul>
+<li>changing how much extra weight the bear side gets (the 1.5 ratio, tried from 1.0 to 2.5);</li>
+<li>removing each item, one at a time;</li>
+<li>raising or lowering each item's weight by half.</li>
+</ul>
+<p>That is 56 variants. For a change to pass, it had to improve 2026 and also keep the long-run record: risk-adjusted return no lower over the full history and since 2012, no weaker in any of three seven-year periods, and no deeper worst drawdown.</p>
+<div class="tbl"><table><thead><tr><th>Result</th><th>Variants</th></tr></thead><tbody>
+<tr><td>Would have improved 2026</td><td>31 of 56</td></tr>
+<tr><td>Also kept every long-run check</td><td>2 of 56</td></tr>
+<tr><td>Expected to pass by chance alone</td><td>about 3 of 56</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>The two that passed were small weight changes,</b> and their long-run improvement is within the range that random small changes to the weights produce. Picking them because they fixed 2026 would be fitting the rules to one year.</li>
+<li><b>The changes that helped 2026 the most damaged the history.</b> Giving the bear side no extra weight (a 1.0 ratio) would have deepened the worst drawdown since 2006 from −22% to −28%. Removing one of the bear items would have deepened it to −34%.</li>
+<li><b>Waiting for confirmation before switching</b> (two or three closes in a row) was tested earlier and made historical drawdowns worse, not better.</li>
+</ul>
+<p>In short, no overhaul would have materially improved the results. Rules that fit 2026 better would have been worse in the years that matter most.</p>
+
+<h2>Why one year says little</h2>
+<p>In the backtest since 2006, the model beat the S&amp;P 500 in only 9 of 21 calendar years. Most of its edge came from four years with large declines: 2008, 2018, 2020 and 2022. In strong years such as 2013, 2021 and 2024 it lagged by 9 to 14 points. A year like 2026, slightly behind with less risk, is normal for this design. The backtest is in-sample, so live results should be expected to come in below it.</p>
+
+<h2>What happens in 2027</h2>
+<ul>
+<li><b>The rules stay frozen at version 1.0.</b> Any change will be announced in advance with a new version number, and every past call stays tied to the rules in force when it was made.</li>
+<li><b>The two changes that passed will be tracked on the side, not adopted.</b> If they keep helping on live data, that is real evidence. If not, they were noise.</li>
+<li><b>The live record is what counts.</b> Every call is timestamped on GitHub before the next open (see the <a href="../../model/">model page</a> for the log and proofs). Two months of live calls are far too few to judge. The real test is whether the model steps aside during the next large decline, and I'll publish a full review of 2027 at the end of the year.</li>
+</ul>
+
+<!-- ad -->
+<p class="meta">Data: model record and SPY total returns, June 2006 to December 31, 2026, including T-bill interest when DEFENSIVE and 2 basis points per change in exposure. Live calls began November 2, 2026; calls have been timestamped on GitHub since December 21, 2026, and earlier live calls appeared in the author's daily notes. Hypothetical backtest: results before November 2, 2026 come from applying the rules to past data after the fact. The rules were developed on the same history, so those results are in-sample and do not represent actual trading. Past performance, actual or hypothetical, does not predict future results. Nothing here is investment advice.</p>
